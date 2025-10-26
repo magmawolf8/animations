@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mithril — Real-time context for the real world</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="site-header">
+      <a href="#hero" class="logo">Mithril</a>
+      <nav>
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#demo">Demo</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#console">Console</a>
+        <a href="#metrics">Metrics</a>
+        <a href="#team">Team</a>
+        <a href="#sponsors">Sponsors</a>
+        <a href="#demo-video">Video</a>
+      </nav>
+      <a class="pill" href="#demo">Demo</a>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Cal Hacks 12.0</p>
+          <h1>Real-time context for the real world</h1>
+          <p class="lede">
+            Verified, cited context appears while people are talking — not after. Mithril listens,
+            grounds every claim in trusted sources, and delivers a calm card of truth inside two seconds.
+          </p>
+          <div class="cta-row">
+            <a class="pill" href="#demo-video">Demo</a>
+            <a class="link" href="#architecture">Read the PRD</a>
+          </div>
+          <p class="microcopy">
+            Built at Cal Hacks 12.0 · Co-hosts: Claude · Fetch.ai · AppLovin · Amazon Annapurna Labs · Stack partners: ChromaDB · Bright Data
+          </p>
+        </div>
+        <div class="hero-visual" aria-label="Preview of the Mithril Lens interface">
+          <div class="device">
+            <div class="screen">
+              <div class="stream-label">Live stream · Debate stage</div>
+              <div class="stream-frame">
+                <div class="stream-overlay">Audio + video transcription in progress…</div>
+              </div>
+              <article class="context-card">
+                <header>
+                  <p>According to AP News, the unemployment rate is 3.8%, not 3.5%.</p>
+                </header>
+                <footer>
+                  <a href="#" aria-label="AP News citation">AP News — Jobs report shows cooling labor market · Oct 24</a>
+                  <a href="#" aria-label="Reuters citation">Reuters — US jobless rate edges higher · Oct 24</a>
+                  <span>Generated 2:11 PM</span>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="two-column" id="problem">
+        <div>
+          <p class="eyebrow">Name the enemy</p>
+          <h2>We live in real-time. Fact-checking is still search-time.</h2>
+          <p>
+            Someone makes a claim. You pause, pull out your phone, and open a search tab. Five minutes later the
+            moment is gone and the misinformation has already moved on. That gap between speech and verification is
+            exactly where bad information takes root.
+          </p>
+          <p>
+            Existing tools are post-hoc or manual; the burden falls on the listener. By the time you find the right
+            tab, the conversation is already somewhere else. We can do better.
+          </p>
+        </div>
+        <div class="timeline-card" aria-label="Example of misinformation window">
+          <h3>Observed misinformation window</h3>
+          <ol>
+            <li>
+              <span class="time">3:13 AM</span>
+              <p>Topic spikes on Reddit (r/news)</p>
+            </li>
+            <li>
+              <span class="time">3:32 AM</span>
+              <p>AP News publishes verified story</p>
+            </li>
+            <li>
+              <span class="time">3:50 AM</span>
+              <p>Cable coverage mentions it for the first time</p>
+            </li>
+          </ol>
+          <p class="timeline-gap">Misinformation window: ~20 minutes unchecked</p>
+        </div>
+      </section>
+
+      <section class="solution" id="solution">
+        <p class="eyebrow">Offer the solution</p>
+        <h2>Context in conversation-time.</h2>
+        <div class="solutions-grid">
+          <article>
+            <h3>Autopilot, not a search box</h3>
+            <p>Mithril listens through the phone and surfaces Context Cards automatically while people talk.</p>
+            <ul>
+              <li>Optional live transcript</li>
+              <li>Cards stay compact with citations always visible</li>
+              <li>User never opens a browser tab</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Verified sources, every time</h3>
+            <p>
+              We corroborate claims with authoritative outlets. Every surfaced card cites AP News, Reuters, or both,
+              and shows the links right beneath the text.
+            </p>
+            <ul>
+              <li>AP News & Reuters feeds</li>
+              <li>Early signals from curated subreddits</li>
+              <li>Cards withheld if we can’t verify</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Sub two-second latency</h3>
+            <p>
+              Pre-embedded corpora and warmed retrieval paths keep round-trips short. In the demo environment we
+              average roughly 1.8 seconds from claim to Context Card.
+            </p>
+            <ul>
+              <li>Pre-computed embeddings</li>
+              <li>WebSocket ingestion from the Lens</li>
+              <li>Strict grounding to avoid hallucinations</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="how" id="architecture">
+        <p class="eyebrow">How it works</p>
+        <h2>Agents keep the corpus fresh; retrieval keeps the cards fast.</h2>
+        <div class="how-grid">
+          <article>
+            <h3>1 · Stream</h3>
+            <p>
+              Lens captures audio/video, sends a lightweight transcript chunk through a persistent WebSocket, and
+              debounces overlap so we only seek context when claims change.
+            </p>
+          </article>
+          <article>
+            <h3>2 · Retrieve</h3>
+            <p>
+              Agents continuously ingest Reddit early-signal posts, verify against AP/Reuters, and embed verified
+              paragraphs into ChromaDB. Retrieval stays warm for high-velocity topics.
+            </p>
+          </article>
+          <article>
+            <h3>3 · Synthesize</h3>
+            <p>
+              We ground the transcript chunk with the retrieved citations and render a single Context Card with
+              linked sources under the copy plus a timestamp badge.
+            </p>
+          </article>
+        </div>
+        <div class="architecture-callout">
+          <div>
+            <h4>Collection</h4>
+            <p>
+              Crawlers poll r/news, r/worldnews, r/politics, and r/technology every 2–3 minutes. Verifiers hit AP News
+              and Reuters APIs, mark entries as `verified=true`, and emit embeddings into ChromaDB.
+            </p>
+          </div>
+          <div>
+            <h4>Retrieval</h4>
+            <p>
+              Lens queries top-k vectors, filters to authoritative outlets, and only renders if at least one verified
+              source survives. Strict grounding, no guessing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo" id="demo">
+        <div class="demo-media">
+          <div class="video-frame" id="demo-video">
+            <p>Demo reel placeholder — drop in your Cal Hacks recording.</p>
+          </div>
+        </div>
+        <div class="demo-copy">
+          <p class="eyebrow">Show, don’t tell</p>
+          <h2>“According to AP News…” in under two seconds.</h2>
+          <p>
+            The demo shows a recent debate clip streamed through Mithril. A claim fires, and a Context Card arrives
+            almost immediately with both AP News and Reuters linked right below the text.
+          </p>
+          <ol>
+            <li>Claim spoken on stage</li>
+            <li>Lens transcribes & queries ChromaDB</li>
+            <li>Card appears with linked citations</li>
+          </ol>
+          <a class="link" href="#motion">Explore motion studies</a>
+        </div>
+      </section>
+
+      <section class="console" id="console">
+        <div class="console-copy">
+          <p class="eyebrow">Console</p>
+          <h2>See the engine running.</h2>
+          <p>
+            Embedded console feed shows agents ingesting Reddit posts, verifying against AP/Reuters, embedding to
+            ChromaDB, and exposing findings to the Lens. Updates land every few seconds.
+          </p>
+          <ul>
+            <li>Agent activity feed: crawler → verifier → embedder</li>
+            <li>Recent findings with topic, source, timestamp</li>
+            <li>System status: agent uptime, avg latency, topic coverage</li>
+          </ul>
+          <p class="microcopy">Caption: Demo capture from Cal Hacks 12.0.</p>
+        </div>
+        <div class="console-frame">
+          <div class="console-meta">
+            <p>Agents active · Last updated 12:03:14</p>
+            <p>Average latency 1.8 s · Freshness 2–3 min</p>
+          </div>
+          <div class="console-feed">
+            <p>[03:12:58] crawler · r/worldnews spike detected</p>
+            <p>[03:13:21] verifier · matched AP News entry</p>
+            <p>[03:13:55] embedder · vectors stored for “Louvre heist”</p>
+            <p>[03:14:08] lens · Context Card served</p>
+            <p>[03:15:03] crawler · r/politics trending item</p>
+            <p>[03:15:20] verifier · Reuters confirmation</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics" id="metrics">
+        <p class="eyebrow">What we measure</p>
+        <h2>Receipts over hype.</h2>
+        <div class="metric-grid">
+          <article>
+            <h3>&lt; 2 s</h3>
+            <p>Average latency in the Cal Hacks demo environment.</p>
+            <span>Measured via internal tracing</span>
+          </article>
+          <article>
+            <h3>100 %</h3>
+            <p>Cards include at least one AP News or Reuters citation.</p>
+            <span>Strict gating: no source, no card</span>
+          </article>
+          <article>
+            <h3>2–3 min</h3>
+            <p>Corpus freshness from autonomous agents.</p>
+            <span>Polling curated subreddits</span>
+          </article>
+          <article>
+            <h3>~20 min lead</h3>
+            <p>Observed head start on cable coverage for the Louvre arrest.</p>
+            <span>Single-event observation</span>
+          </article>
+        </div>
+        <p class="microcopy">Metrics derived from hackathon demo; formal benchmarks coming post-event.</p>
+      </section>
+
+      <section class="motion" id="motion">
+        <div class="motion-copy">
+          <p class="eyebrow">Motion studies</p>
+          <h2>Calm interfaces, living data.</h2>
+          <p>
+            We prototyped ten continuous animations to explore how verified data could feel as it flows from camera
+            to claim. Each loop can serve as presentation background or UI accent.
+          </p>
+        </div>
+        <div id="gallery" aria-live="polite"></div>
+        <template id="animation-card">
+          <section class="animation-card">
+            <div class="info">
+              <h3></h3>
+              <p></p>
+              <div class="tags"></div>
+            </div>
+            <div class="canvas-wrapper">
+              <canvas></canvas>
+              <div class="fallback">Loading</div>
+            </div>
+          </section>
+        </template>
+      </section>
+
+      <section class="team" id="team">
+        <p class="eyebrow">Team</p>
+        <h2>Four builders, thirty-six hours, one goal.</h2>
+        <div class="team-grid">
+          <article>
+            <h3>Nandan Diwan</h3>
+            <p>Infra + autonomous agents</p>
+          </article>
+          <article>
+            <h3>Sidharth Sharma</h3>
+            <p>Lens + RAG</p>
+          </article>
+          <article>
+            <h3>Harry (Heng) Yang</h3>
+            <p>Systems + product</p>
+          </article>
+          <article>
+            <h3>Justin Yang</h3>
+            <p>Console + data</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="sponsors" id="sponsors">
+        <p class="eyebrow">Partners</p>
+        <h2>Stack + sponsors</h2>
+        <div class="badge-row">
+          <span>ChromaDB</span>
+          <span>Bright Data</span>
+          <span>Supabase</span>
+          <span>FastAPI</span>
+          <span>Next.js</span>
+        </div>
+        <div class="badge-row">
+          <span>Claude</span>
+          <span>Fetch.ai</span>
+          <span>AppLovin</span>
+          <span>Amazon Annapurna Labs</span>
+        </div>
+        <p class="microcopy">Data sources in this build: AP News · Reuters · curated Reddit communities.</p>
+      </section>
+
+      <section class="future" id="future">
+        <p class="eyebrow">Future vision</p>
+        <h2>Where this goes next</h2>
+        <ul>
+          <li>Journalist mode with quote capture, timeline diffs, and exportable citations.</li>
+          <li>Media-literacy overlays for classrooms and civic forums.</li>
+          <li>Verification API so platforms can request cards for any clip.</li>
+          <li>Broader vetted outlets, official datasets, multilingual support.</li>
+          <li>Formal lead-time benchmarking beyond single-event observations.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="cta" id="cta">
+      <div>
+        <h2>Ready to see context travel as fast as the claim?</h2>
+        <p>We built the foundation at Cal Hacks. The agents are live, the cards are real, and we’re looking to scale.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="pill" href="#demo-video">Demo</a>
+        <a class="link" href="#architecture">Read the PRD</a>
+      </div>
+      <p class="microcopy">Contact: fellowshipofcal@gmail.com · GitHub on request</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.156.1/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.156.1/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+    <script type="module" src="scripts.js"></script>
+  </body>
+</html>
